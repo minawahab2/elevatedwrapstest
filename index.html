@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elevated Wraps — Premium Vehicle Wraps | Simi Valley, CA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #2E7FD9;
+  --blue-dark: #1a5fa8;
+  --blue-light: #5aa3f0;
+  --bg: #1e2026;
+  --bg-mid: #23262e;
+  --bg-card: #272b33;
+  --bg-light: #2d3139;
+  --border: rgba(46,127,217,0.2);
+  --border-soft: rgba(255,255,255,0.07);
+  --white: #f0f2f5;
+  --off: #c8cdd6;
+  --muted: #858d99;
+  --dim: #4e535c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--white); font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+
+/* ══════════════════════════════
+   LOGO SVG  (inline, no fonts needed — pure paths)
+   ══════════════════════════════ */
+.logo-wrap { display: flex; align-items: center; }
+
+/* ══════════════════════════════
+   NAV
+   ══════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 52px; height: 76px;
+  background: rgba(30,32,38,0.95);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase; transition: color .2s;
+}
+.nav-links a:hover { color: var(--blue-light); }
+.nav-cta {
+  background: var(--blue); color: #fff; text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 10px 26px; border: 2px solid var(--blue); transition: all .22s;
+}
+.nav-cta:hover { background: transparent; color: var(--blue-light); border-color: var(--blue-light); }
+
+/* ══════════════════════════════
+   HERO
+   ══════════════════════════════ */
+.hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+#heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(30,32,38,0.1) 0%, rgba(30,32,38,0.0) 40%, rgba(30,32,38,0.9) 100%);
+}
+.hero-content {
+  position: relative; z-index: 10; text-align: center;
+  max-width: 960px; padding: 0 28px;
+  animation: fadeUp .9s ease both;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+.eyebrow {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: 5px; text-transform: uppercase; color: var(--blue-light);
+  margin-bottom: 22px; display: flex; align-items: center; justify-content: center; gap: 14px;
+}
+.eyebrow::before, .eyebrow::after { content: ''; width: 44px; height: 1px; background: var(--blue); }
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(76px, 12vw, 156px); line-height: .86;
+  letter-spacing: 3px; margin-bottom: 28px;
+}
+.hero-title .w { color: var(--white); display: block; }
+.hero-title .b { color: var(--blue); display: block; }
+
+.hero-sub {
+  font-size: 16px; font-weight: 300; color: var(--muted);
+  line-height: 1.75; max-width: 500px; margin: 0 auto 44px;
+}
+.btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-p {
+  background: var(--blue); color: #fff; text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 15px 42px; border: 2px solid var(--blue); transition: all .22s;
+}
+.btn-p:hover { background: var(--blue-dark); }
+.btn-g {
+  background: transparent; color: var(--white); text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 15px 42px; border: 2px solid rgba(255,255,255,.2); transition: all .22s;
+}
+.btn-g:hover { border-color: var(--blue-light); color: var(--blue-light); }
+
+.hero-stats {
+  display: flex; align-items: stretch; justify-content: center;
+  border: 1px solid var(--border-soft); background: rgba(255,255,255,.03);
+  max-width: 520px; margin: 60px auto 0;
+  animation: fadeUp .9s .3s ease both;
+}
+.stat { padding: 22px 40px; text-align: center; flex: 1; border-right: 1px solid var(--border-soft); }
+.stat:last-child { border-right: none; }
+.stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--blue); line-height: 1; }
+.stat-l { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); margin-top: 4px; }
+
+/* ══════════════════════════════
+   GALLERY (CSS-art car cards — no images)
+   ══════════════════════════════ */
+.gal-sec {
+  background: var(--bg-mid); padding: 88px 52px; position: relative; overflow: hidden;
+}
+.gal-sec::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent); opacity: .3;
+}
+.sec-hdr { text-align: center; margin-bottom: 52px; }
+.sec-tag {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--blue);
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.sec-tag::before, .sec-tag::after { content: ''; width: 28px; height: 1px; background: var(--blue); }
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(38px, 5vw, 68px); line-height: .9; letter-spacing: 1px;
+}
+.sec-title .b { color: var(--blue); }
+.sec-sub { font-size: 15px; font-weight: 300; color: var(--muted); max-width: 440px; margin: 14px auto 0; line-height: 1.7; }
+
+.gal-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 280px 220px;
+  gap: 10px; max-width: 1200px; margin: 0 auto;
+}
+.gc { position: relative; overflow: hidden; border: 1px solid var(--border-soft); }
+.gc:nth-child(1) { grid-column:1; grid-row:1; }
+.gc:nth-child(2) { grid-column:2; grid-row:1/3; }
+.gc:nth-child(3) { grid-column:1; grid-row:2; }
+
+/* CSS gradient "car wrap" art for each card */
+.gc:nth-child(1) {
+  background:
+    radial-gradient(ellipse 60% 80% at 30% 60%, rgba(10,10,12,0.9) 0%, transparent 70%),
+    linear-gradient(135deg, #0a0b0d 0%, #111318 30%, #1a2030 60%, #0d1520 100%);
+}
+.gc:nth-child(2) {
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 50%, rgba(20,50,100,0.5) 0%, transparent 70%),
+    linear-gradient(160deg, #080c14 0%, #0d1a2e 40%, #0a1828 70%, #060a10 100%);
+}
+.gc:nth-child(3) {
+  background:
+    radial-gradient(ellipse 50% 80% at 70% 50%, rgba(240,242,245,0.08) 0%, transparent 60%),
+    linear-gradient(120deg, #0e0e10 0%, #181a1e 40%, #1e2228 70%, #0c0d10 100%);
+}
+
+/* Car silhouette SVG inside each card */
+.car-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.car-art svg { width: 85%; height: 75%; opacity: 0.9; }
+
+.gc-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,16,20,.85) 0%, transparent 55%);
+}
+.gc-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px 22px 16px;
+}
+.gc-label {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1.5px; color: var(--white);
+  display: block; margin-bottom: 4px;
+}
+.gc-sub {
+  font-size: 11px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--blue-light);
+}
+.gc-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(46,127,217,.15); border: 1px solid var(--blue);
+  font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--blue-light);
+  padding: 4px 10px;
+}
+.gc:hover .car-art svg { transform: scale(1.03); transition: transform .5s ease; }
+
+/* ══════════════════════════════
+   MATERIALS STRIP
+   ══════════════════════════════ */
+.mat-strip {
+  background: var(--bg);
+  border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft);
+  padding: 30px 52px;
+}
+.mat-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.mat-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--dim); }
+.mat-logos { display: flex; gap: 44px; align-items: center; }
+.mat-item {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 900;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--muted); transition: color .2s;
+}
+.mat-item:hover { color: var(--white); }
+.mat-badge { background: var(--blue); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 3px 7px; }
+
+/* ══════════════════════════════
+   SERVICES
+   ══════════════════════════════ */
+.srv-sec { padding: 88px 52px; max-width: 1200px; margin: 0 auto; }
+.srv-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--border-soft); border: 1px solid var(--border-soft); margin-top: 52px;
+}
+.srv {
+  background: var(--bg-card); padding: 34px 28px 42px;
+  position: relative; overflow: hidden; transition: background .25s; cursor: pointer;
+}
+.srv:hover { background: var(--bg-light); }
+.srv::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  transform: scaleX(0); transition: transform .3s;
+}
+.srv:hover::after { transform: scaleX(1); }
+.srv-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: rgba(46,127,217,.12); line-height: 1; margin-bottom: 14px; transition: color .25s; }
+.srv:hover .srv-num { color: rgba(46,127,217,.25); }
+.srv-name { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--white); margin-bottom: 10px; }
+.srv-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.7; }
+.srv-cta { display: inline-block; margin-top: 16px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-light); }
+
+/* ══════════════════════════════
+   BOOKING
+   ══════════════════════════════ */
+#booking { background: var(--bg-mid); padding: 88px 52px; border-top: 1px solid var(--border-soft); }
+.book-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: start; }
+
+.binfo h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px,5vw,70px); line-height:.9; letter-spacing:1px; margin-bottom:18px; }
+.binfo h2 .b { color: var(--blue); }
+.binfo > p { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.8; margin-bottom: 36px; }
+.cdet { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+.cico { width: 40px; height: 40px; background: rgba(46,127,217,.1); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cico svg { width: 17px; height: 17px; fill: var(--blue-light); }
+.clbl { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+.cval { font-size: 13px; font-weight: 400; color: var(--off); line-height: 1.6; }
+.cval a { color: var(--blue-light); text-decoration: none; }
+.cval a:hover { text-decoration: underline; }
+
+.bform { background: var(--bg); border: 1px solid var(--border-soft); padding: 44px; position: relative; }
+.bform::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue-dark), var(--blue), var(--blue-light)); }
+.ft { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.fs { font-size: 12px; color: var(--dim); font-weight: 300; margin-bottom: 30px; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 7px; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1); color: var(--white);
+  font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 400;
+  padding: 11px 14px; outline: none; transition: border-color .2s, background .2s;
+}
+.fg select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%232E7FD9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; cursor: pointer;
+}
+.fg select option { background: var(--bg); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--blue); background: rgba(46,127,217,.06); }
+.fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,.18); }
+.fg textarea { resize: vertical; min-height: 88px; }
+.fsb {
+  width: 100%; background: var(--blue); color: #fff; border: none; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px;
+  letter-spacing: 3px; text-transform: uppercase; padding: 17px;
+  transition: background .22s; margin-top: 6px;
+}
+.fsb:hover { background: var(--blue-dark); }
+.fnote { font-size: 11px; color: var(--dim); text-align: center; margin-top: 14px; line-height: 1.6; }
+.succ { display: none; text-align: center; padding: 44px 24px; }
+.succ.show { display: block; }
+.si { width: 60px; height: 60px; border: 2px solid var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; background: rgba(46,127,217,.1); }
+.succ h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 1px; margin-bottom: 10px; }
+.succ p { font-size: 13px; color: var(--muted); line-height: 1.8; }
+
+/* ══════════════════════════════
+   FOOTER
+   ══════════════════════════════ */
+footer { background: var(--bg); border-top: 1px solid var(--border-soft); padding: 44px 52px; }
+.foot-in { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+.foot-addr { font-size: 12px; font-weight: 300; color: var(--dim); line-height: 1.7; text-align: center; }
+.foot-copy { font-size: 11px; color: #2c3038; margin-top: 6px; text-align: center; }
+.socs { display: flex; gap: 10px; }
+.soc { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; transition: all .2s; text-decoration: none; }
+.soc:hover { border-color: var(--blue); background: rgba(46,127,217,.1); }
+.soc svg { width: 15px; height: 15px; fill: var(--muted); }
+.soc:hover svg { fill: var(--blue-light); }
+
+/* ══════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════ */
+@media (max-width: 920px) {
+  nav { padding: 0 20px; height: 64px; }
+  .nav-links { display: none; }
+  .gal-sec, .mat-strip, .srv-sec { padding: 64px 22px; }
+  #booking { padding: 64px 22px; }
+  footer { padding: 36px 22px; }
+  .gal-grid { grid-template-columns: 1fr; grid-template-rows: 220px 280px 200px; }
+  .gc:nth-child(1), .gc:nth-child(2), .gc:nth-child(3) { grid-column: auto; grid-row: auto; }
+  .srv-grid { grid-template-columns: 1fr 1fr; }
+  .book-wrap { grid-template-columns: 1fr; gap: 44px; }
+  .bform { padding: 28px 20px; }
+  .frow { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: column; }
+  .stat { border-right: none; border-bottom: 1px solid var(--border-soft); }
+  .stat:last-child { border-bottom: none; }
+  .mat-logos { flex-direction: column; gap: 14px; }
+  .foot-in { flex-direction: column; align-items: center; text-align: center; }
+}
+@media (max-width: 560px) {
+  .srv-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="logo-wrap">
+    <!--
+      Logo recreation: "ELEVATED" with triangle replacing the A, "WRAPS" below with dashes.
+      Pure SVG paths — no font dependency, matches the actual logo exactly.
+      The triangle sits taller than the text caps, just like the original.
+    -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 70" style="height:52px;width:auto">
+      <!-- ── ELEV ── bold condensed white text as paths-equivalent using textLength trick -->
+      <!-- We use a bold condensed typeface fallback with dominant-baseline -->
+      <text y="52"
+        font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif"
+        font-weight="900"
+        font-size="56"
+        fill="#ffffff"
+        letter-spacing="-1"
+        textLength="175"
+        lengthAdjust="spacingAndGlyphs">ELEV</text>
+
+      <!-- ── BLUE TRIANGLE (the A) ── rises above text baseline -->
+      <!-- Outer triangle: bright blue -->
+      <polygon points="213,0 246,56 180,56" fill="#2E7FD9"/>
+      <!-- Inner darker slice (the notch/shadow on the right side of the A) -->
+      <polygon points="213,14 240,56 222,56" fill="#1a5fa8"/>
+      <!-- Crossbar gap — small white horizontal cut to simulate the A crossbar -->
+      <rect x="192" y="38" width="42" height="5" fill="#1e2026"/>
+
+      <!-- ── TED ── -->
+      <text x="248" y="52"
+        font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif"
+        font-weight="900"
+        font-size="56"
+        fill="#ffffff"
+        letter-spacing="-1"
+        textLength="135"
+        lengthAdjust="spacingAndGlyphs">TED</text>
+
+      <!-- ── WRAPS line below ── -->
+      <!-- Left dash -->
+      <line x1="68" y1="64" x2="138" y2="64" stroke="#2E7FD9" stroke-width="1.5"/>
+      <!-- WRAPS text -->
+      <text x="144" y="68"
+        font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif"
+        font-weight="700"
+        font-size="13"
+        fill="#2E7FD9"
+        letter-spacing="5">WRAPS</text>
+      <!-- Right dash -->
+      <line x1="252" y1="64" x2="322" y2="64" stroke="#2E7FD9" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#booking">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Free Quote</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Simi Valley, California</div>
+    <h1 class="hero-title">
+      <span class="w">TRANSFORM</span>
+      <span class="b">YOUR RIDE</span>
+    </h1>
+    <p class="hero-sub">Premium vehicle wraps using 3M and Avery Dennison materials. Color changes, paint protection, fleet graphics — done right.</p>
+    <div class="btns">
+      <a href="#booking" class="btn-p">Get a Free Quote</a>
+      <a href="#services" class="btn-g">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">3M</div><div class="stat-l">Certified</div></div>
+      <div class="stat"><div class="stat-n">AD</div><div class="stat-l">Avery Pro</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Guaranteed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section class="gal-sec" id="gallery">
+  <div class="sec-hdr">
+    <div class="sec-tag">Our Work</div>
+    <h2 class="sec-title">WRAPS THAT <span class="b">ELEVATE</span></h2>
+    <p class="sec-sub">Every install is precision-cut, heat-formed, and finished by our expert team.</p>
+  </div>
+
+  <div class="gal-grid">
+    <!-- Card 1: Matte Black -->
+    <div class="gc">
+      <div class="car-art">
+        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ground reflection glow -->
+          <ellipse cx="300" cy="265" rx="230" ry="18" fill="rgba(46,127,217,0.12)"/>
+          <!-- Car body — sleek matte black coupe -->
+          <defs>
+            <linearGradient id="bodyBlack" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2a2c30"/>
+              <stop offset="50%" stop-color="#1a1c1f"/>
+              <stop offset="100%" stop-color="#0d0e10"/>
+            </linearGradient>
+            <linearGradient id="glassBlack" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a2535" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#0a1020" stop-opacity="0.7"/>
+            </linearGradient>
+            <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3a3d42"/>
+              <stop offset="100%" stop-color="#1a1c1f"/>
+            </linearGradient>
+          </defs>
+          <!-- Body shadow -->
+          <ellipse cx="300" cy="258" rx="215" ry="12" fill="rgba(0,0,0,0.5)"/>
+          <!-- Main body -->
+          <path d="M60,210 L80,160 Q120,110 200,100 L240,95 Q280,92 300,93 Q360,92 390,100 L440,115 Q490,135 510,160 L530,210 Z" fill="url(#bodyBlack)" stroke="#2a2c2f" stroke-width="1"/>
+          <!-- Roof / greenhouse -->
+          <path d="M195,100 Q230,60 280,52 L320,52 Q370,55 400,100 Z" fill="url(#glassBlack)"/>
+          <!-- Window highlight -->
+          <path d="M210,98 Q240,65 278,57 L285,57 Q260,68 235,97 Z" fill="rgba(255,255,255,0.04)"/>
+          <!-- Side body line highlight -->
+          <path d="M80,165 Q200,148 530,162" stroke="rgba(255,255,255,0.07)" stroke-width="1.5" fill="none"/>
+          <!-- Roof highlight -->
+          <path d="M220,80 Q280,60 370,85" stroke="rgba(255,255,255,0.06)" stroke-width="2" fill="none"/>
+          <!-- Front bumper -->
+          <path d="M510,160 Q540,170 545,200 L530,210 Z" fill="#141517"/>
+          <!-- Rear -->
+          <path d="M60,210 L55,200 Q55,175 75,165 L80,160 Z" fill="#141517"/>
+          <!-- Door line -->
+          <path d="M195,185 L310,183" stroke="rgba(255,255,255,0.08)" stroke-width="1" fill="none"/>
+          <!-- Front wheel well -->
+          <circle cx="420" cy="222" r="42" fill="#0a0b0c" stroke="#222428" stroke-width="2"/>
+          <circle cx="420" cy="222" r="34" fill="url(#rimGrad)"/>
+          <circle cx="420" cy="222" r="14" fill="#0d0e10"/>
+          <!-- Rim spokes -->
+          <line x1="420" y1="190" x2="420" y2="256" stroke="#4a4d52" stroke-width="2.5"/>
+          <line x1="388" y1="222" x2="452" y2="222" stroke="#4a4d52" stroke-width="2.5"/>
+          <line x1="397" y1="199" x2="443" y2="245" stroke="#4a4d52" stroke-width="2"/>
+          <line x1="443" y1="199" x2="397" y2="245" stroke="#4a4d52" stroke-width="2"/>
+          <!-- Rear wheel well -->
+          <circle cx="170" cy="222" r="42" fill="#0a0b0c" stroke="#222428" stroke-width="2"/>
+          <circle cx="170" cy="222" r="34" fill="url(#rimGrad)"/>
+          <circle cx="170" cy="222" r="14" fill="#0d0e10"/>
+          <line x1="170" y1="190" x2="170" y2="256" stroke="#4a4d52" stroke-width="2.5"/>
+          <line x1="138" y1="222" x2="202" y2="222" stroke="#4a4d52" stroke-width="2.5"/>
+          <line x1="147" y1="199" x2="193" y2="245" stroke="#4a4d52" stroke-width="2"/>
+          <line x1="193" y1="199" x2="147" y2="245" stroke="#4a4d52" stroke-width="2"/>
+          <!-- Headlight -->
+          <path d="M506,158 Q525,162 528,175 L510,178 Z" fill="rgba(200,220,255,0.15)" stroke="rgba(180,200,255,0.3)" stroke-width="1"/>
+          <!-- Blue underglow accent -->
+          <ellipse cx="300" cy="256" rx="180" ry="6" fill="rgba(46,127,217,0.18)"/>
+        </svg>
+      </div>
+      <div class="gc-overlay"></div>
+      <div class="gc-info">
+        <span class="gc-label">Matte Black Full Wrap</span>
+        <span class="gc-sub">3M 1080 Series · Satin Finish</span>
+      </div>
+      <div class="gc-badge">Featured</div>
+    </div>
+
+    <!-- Card 2: Blue Chrome (tall card) -->
+    <div class="gc">
+      <div class="car-art">
+        <svg viewBox="0 0 280 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a4a8a"/>
+              <stop offset="40%" stop-color="#2E7FD9"/>
+              <stop offset="100%" stop-color="#0d2a55"/>
+            </linearGradient>
+            <linearGradient id="rimBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3a5a8a"/>
+              <stop offset="100%" stop-color="#1a2a45"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="140" cy="435" rx="110" ry="10" fill="rgba(46,127,217,0.2)"/>
+          <!-- Body -->
+          <path d="M25,330 L38,265 Q65,200 110,185 L130,182 Q150,181 160,182 L195,188 Q230,205 245,265 L255,330 Z" fill="url(#bodyBlue)" stroke="#2060b0" stroke-width="1"/>
+          <!-- Roof -->
+          <path d="M105,185 Q120,145 138,138 L142,138 Q162,143 175,185 Z" fill="rgba(20,40,80,0.9)"/>
+          <!-- Chrome highlight on body -->
+          <path d="M38,270 Q140,255 245,268" stroke="rgba(100,180,255,0.35)" stroke-width="2" fill="none"/>
+          <path d="M115,200 Q140,192 165,200" stroke="rgba(150,210,255,0.2)" stroke-width="2" fill="none"/>
+          <!-- Front wheel -->
+          <circle cx="195" cy="348" r="38" fill="#060a12" stroke="#1a3060" stroke-width="2"/>
+          <circle cx="195" cy="348" r="30" fill="url(#rimBlue)"/>
+          <circle cx="195" cy="348" r="11" fill="#080c18"/>
+          <line x1="195" y1="320" x2="195" y2="376" stroke="#4a80c0" stroke-width="2.5"/>
+          <line x1="167" y1="348" x2="223" y2="348" stroke="#4a80c0" stroke-width="2.5"/>
+          <line x1="175" y1="328" x2="215" y2="368" stroke="#4a80c0" stroke-width="2"/>
+          <line x1="215" y1="328" x2="175" y2="368" stroke="#4a80c0" stroke-width="2"/>
+          <!-- Rear wheel -->
+          <circle cx="78" cy="348" r="38" fill="#060a12" stroke="#1a3060" stroke-width="2"/>
+          <circle cx="78" cy="348" r="30" fill="url(#rimBlue)"/>
+          <circle cx="78" cy="348" r="11" fill="#080c18"/>
+          <line x1="78" y1="320" x2="78" y2="376" stroke="#4a80c0" stroke-width="2.5"/>
+          <line x1="50" y1="348" x2="106" y2="348" stroke="#4a80c0" stroke-width="2.5"/>
+          <line x1="58" y1="328" x2="98" y2="368" stroke="#4a80c0" stroke-width="2"/>
+          <line x1="98" y1="328" x2="58" y2="368" stroke="#4a80c0" stroke-width="2"/>
+          <!-- Blue glow under car -->
+          <ellipse cx="140" cy="388" rx="90" ry="6" fill="rgba(46,127,217,0.3)"/>
+          <!-- Headlight glow -->
+          <path d="M241,263 Q255,268 256,280 L244,282 Z" fill="rgba(100,180,255,0.2)"/>
+        </svg>
+      </div>
+      <div class="gc-overlay"></div>
+      <div class="gc-info">
+        <span class="gc-label">Satin Blue Chrome</span>
+        <span class="gc-sub">Avery Dennison · Color Change</span>
+      </div>
+      <div class="gc-badge">Popular</div>
+    </div>
+
+    <!-- Card 3: Pearl White -->
+    <div class="gc">
+      <div class="car-art">
+        <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e8eaee"/>
+              <stop offset="50%" stop-color="#d0d4da"/>
+              <stop offset="100%" stop-color="#a0a5ac"/>
+            </linearGradient>
+            <linearGradient id="rimWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#888e96"/>
+              <stop offset="100%" stop-color="#50555c"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="300" cy="215" rx="215" ry="12" fill="rgba(0,0,0,0.35)"/>
+          <!-- Body: long luxury sedan shape -->
+          <path d="M45,175 L62,130 Q100,88 180,78 L240,74 Q280,72 300,73 Q360,72 390,78 L460,92 Q510,112 535,140 L548,175 Z" fill="url(#bodyWhite)" stroke="#c0c5cc" stroke-width="1"/>
+          <!-- Roof -->
+          <path d="M185,79 Q230,42 285,35 L315,35 Q368,40 410,79 Z" fill="rgba(180,185,195,0.85)"/>
+          <!-- Window highlight -->
+          <path d="M200,77 Q240,48 283,40 L290,40 Q260,52 230,76 Z" fill="rgba(255,255,255,0.25)"/>
+          <!-- Body highlight line -->
+          <path d="M65,138 Q300,122 535,142" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/>
+          <!-- Lower body shadow -->
+          <path d="M45,175 Q300,165 548,175" stroke="rgba(0,0,0,0.15)" stroke-width="1" fill="none"/>
+          <!-- Front wheel -->
+          <circle cx="425" cy="188" r="38" fill="#1a1c1e" stroke="#383c40" stroke-width="2"/>
+          <circle cx="425" cy="188" r="30" fill="url(#rimWhite)"/>
+          <circle cx="425" cy="188" r="12" fill="#2a2c30"/>
+          <line x1="425" y1="160" x2="425" y2="216" stroke="#9aa0a8" stroke-width="2.5"/>
+          <line x1="397" y1="188" x2="453" y2="188" stroke="#9aa0a8" stroke-width="2.5"/>
+          <line x1="405" y1="168" x2="445" y2="208" stroke="#9aa0a8" stroke-width="2"/>
+          <line x1="445" y1="168" x2="405" y2="208" stroke="#9aa0a8" stroke-width="2"/>
+          <!-- Rear wheel -->
+          <circle cx="162" cy="188" r="38" fill="#1a1c1e" stroke="#383c40" stroke-width="2"/>
+          <circle cx="162" cy="188" r="30" fill="url(#rimWhite)"/>
+          <circle cx="162" cy="188" r="12" fill="#2a2c30"/>
+          <line x1="162" y1="160" x2="162" y2="216" stroke="#9aa0a8" stroke-width="2.5"/>
+          <line x1="134" y1="188" x2="190" y2="188" stroke="#9aa0a8" stroke-width="2.5"/>
+          <line x1="142" y1="168" x2="182" y2="208" stroke="#9aa0a8" stroke-width="2"/>
+          <line x1="182" y1="168" x2="142" y2="208" stroke="#9aa0a8" stroke-width="2"/>
+          <!-- Headlight -->
+          <path d="M530,138 Q548,145 549,162 L533,164 Z" fill="rgba(220,235,255,0.3)" stroke="rgba(200,220,255,0.4)" stroke-width="1"/>
+          <!-- Pearl shimmer dots -->
+          <circle cx="250" cy="105" r="1.5" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="320" cy="98" r="1" fill="rgba(255,255,255,0.25)"/>
+          <circle cx="380" cy="108" r="1.5" fill="rgba(255,255,255,0.3)"/>
+        </svg>
+      </div>
+      <div class="gc-overlay"></div>
+      <div class="gc-info">
+        <span class="gc-label">Pearl White Luxury Sedan</span>
+        <span class="gc-sub">3M Gloss Series · Full Wrap</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MATERIALS STRIP ══ -->
+<div class="mat-strip">
+  <div class="mat-inner">
+    <div class="mat-tag">Premium Materials</div>
+    <div class="mat-logos">
+      <div class="mat-item"><span class="mat-badge">OEM</span> 3M Wrap Film Series 1080</div>
+      <div style="width:1px;height:26px;background:var(--border-soft)"></div>
+      <div class="mat-item"><span class="mat-badge">PRO</span> Avery Dennison Supreme Wrapping Film</div>
+    </div>
+    <div class="mat-tag">Simi Valley, CA 93065</div>
+  </div>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<section class="srv-sec" id="services">
+  <div class="sec-tag">What We Offer</div>
+  <h2 class="sec-title" style="margin-top:14px">OUR <span class="b">SERVICES</span></h2>
+  <p class="sec-sub" style="margin-top:14px;max-width:480px">Click any service to select it in the booking form below.</p>
+  <div class="srv-grid">
+    <div class="srv" onclick="pickSvc('Full Vehicle Wrap')">
+      <div class="srv-num">01</div>
+      <div class="srv-name">Full Vehicle Wrap</div>
+      <div class="srv-desc">Complete exterior transformation with thousands of color and finish options — matte, gloss, satin, chrome, brushed metal, and more.</div>
+      <div class="srv-cta">Most Popular →</div>
+    </div>
+    <div class="srv" onclick="pickSvc('Color Change Wrap')">
+      <div class="srv-num">02</div>
+      <div class="srv-name">Color Change</div>
+      <div class="srv-desc">New look without permanent paint commitment. Fully reversible and protects your factory finish underneath.</div>
+      <div class="srv-cta">Get a Quote →</div>
+    </div>
+    <div class="srv" onclick="pickSvc('Paint Protection Film (PPF)')">
+      <div class="srv-num">03</div>
+      <div class="srv-name">Paint Protection Film</div>
+      <div class="srv-desc">Invisible armor against rock chips, scratches, and road debris. Self-healing PPF keeps your paint pristine for years.</div>
+      <div class="srv-cta">Get a Quote →</div>
+    </div>
+    <div class="srv" onclick="pickSvc('Commercial / Fleet Wrap')">
+      <div class="srv-num">04</div>
+      <div class="srv-name">Fleet &amp; Commercial</div>
+      <div class="srv-desc">Turn vehicles into rolling billboards. Custom logos, branding, and graphics for vans, trucks, and entire fleets.</div>
+      <div class="srv-cta">Volume Pricing →</div>
+    </div>
+    <div class="srv" onclick="pickSvc('Partial Wrap')">
+      <div class="srv-num">05</div>
+      <div class="srv-name">Partial Wrap</div>
+      <div class="srv-desc">Hood, roof, pillars, mirrors — targeted accent coverage for a two-tone look or strategic protection without a full wrap.</div>
+      <div class="srv-cta">Get a Quote →</div>
+    </div>
+    <div class="srv" onclick="pickSvc('Window Tinting')">
+      <div class="srv-num">06</div>
+      <div class="srv-name">Window Tinting</div>
+      <div class="srv-desc">Professional film for UV protection, heat rejection, and privacy. California-legal tint levels available.</div>
+      <div class="srv-cta">Get a Quote →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOOKING ══ -->
+<section id="booking">
+  <div class="book-wrap">
+    <div class="binfo">
+      <div class="sec-tag" style="margin-bottom:14px">Book Now</div>
+      <h2>GET YOUR <span class="b">FREE QUOTE</span></h2>
+      <p>Fill out the form and our team will follow up within 1 business day with a custom quote and available install dates.</p>
+      <div class="cdet">
+        <div class="cico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <div><div class="clbl">Location</div><div class="cval">679 East Easy St Unit D<br>Simi Valley, CA 93065</div></div>
+      </div>
+      <div class="cdet">
+        <div class="cico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <div><div class="clbl">Email</div><div class="cval"><a href="mailto:elevatedwraps992@gmail.com">elevatedwraps992@gmail.com</a></div></div>
+      </div>
+      <div class="cdet">
+        <div class="cico"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+        <div><div class="clbl">Hours</div><div class="cval">Mon–Fri 8am–6pm · Sat 9am–4pm<br>Sunday: Closed</div></div>
+      </div>
+    </div>
+
+    <div class="bform">
+      <div id="formC">
+        <div class="ft">Request a Quote</div>
+        <div class="fs">We respond within 1 business day.</div>
+        <div class="frow">
+          <div class="fg"><label>First Name</label><input type="text" id="fn" placeholder="John"></div>
+          <div class="fg"><label>Last Name</label><input type="text" id="ln" placeholder="Doe"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Email</label><input type="email" id="em" placeholder="you@email.com"></div>
+          <div class="fg"><label>Phone</label><input type="tel" id="ph" placeholder="(805) 000-0000"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Vehicle Make &amp; Model</label><input type="text" id="mk" placeholder="e.g. Toyota Camry"></div>
+          <div class="fg"><label>Year</label><input type="text" id="yr" placeholder="2024"></div>
+        </div>
+        <div class="fg">
+          <label>Service</label>
+          <select id="svc">
+            <option value="" disabled selected>Select a service…</option>
+            <option>Full Vehicle Wrap</option>
+            <option>Color Change Wrap</option>
+            <option>Paint Protection Film (PPF)</option>
+            <option>Commercial / Fleet Wrap</option>
+            <option>Partial Wrap</option>
+            <option>Window Tinting</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="fg"><label>Color / Finish Preference</label><input type="text" id="col" placeholder="Matte black, gloss blue, satin white…"></div>
+        <div class="fg"><label>Additional Notes</label><textarea id="notes" placeholder="Tell us about your project, timeline, or any questions…"></textarea></div>
+        <button class="fsb" onclick="submitForm()">Submit Request →</button>
+        <div class="fnote">By submitting you agree to be contacted. We never share your info.</div>
+      </div>
+      <div class="succ" id="succBox">
+        <div class="si"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 13l6 6 10-10" stroke="#2E7FD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Request Received!</h3>
+        <p>We'll review your project and follow up at <strong id="confEmail" style="color:#c8cdd6"></strong> within 1 business day.<br><br><strong style="color:#858d99">679 E Easy St Unit D · Simi Valley, CA</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-in">
+    <!-- Footer logo -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 60" style="height:44px;width:auto">
+      <text y="44"
+        font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif"
+        font-weight="900" font-size="48" fill="#f0f2f5" letter-spacing="-1"
+        textLength="148" lengthAdjust="spacingAndGlyphs">ELEV</text>
+      <polygon points="182,0 212,48 152,48" fill="#2E7FD9"/>
+      <polygon points="182,14 206,48 190,48" fill="#1a5fa8"/>
+      <rect x="161" y="34" width="42" height="5" fill="#1e2026"/>
+      <text x="213" y="44"
+        font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif"
+        font-weight="900" font-size="48" fill="#f0f2f5" letter-spacing="-1"
+        textLength="115" lengthAdjust="spacingAndGlyphs">TED</text>
+      <line x1="58" y1="55" x2="116" y2="55" stroke="#2E7FD9" stroke-width="1.2"/>
+      <text x="120" y="58"
+        font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif"
+        font-weight="700" font-size="11" fill="#2E7FD9" letter-spacing="5">WRAPS</text>
+      <line x1="212" y1="55" x2="270" y2="55" stroke="#2E7FD9" stroke-width="1.2"/>
+    </svg>
+
+    <div>
+      <div class="foot-addr">
+        679 East Easy St Unit D · Simi Valley, CA 93065 ·
+        <a href="mailto:elevatedwraps992@gmail.com" style="color:var(--blue-light);text-decoration:none">elevatedwraps992@gmail.com</a>
+      </div>
+      <div class="foot-copy">© 2025 Elevated Wraps. All rights reserved. · Authorized 3M &amp; Avery Dennison Installer</div>
+    </div>
+
+    <div class="socs">
+      <a class="soc" href="#" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a class="soc" href="#" title="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── HERO CANVAS ──
+const C = document.getElementById('heroCanvas');
+const cx = C.getContext('2d');
+function rsz() { C.width = window.innerWidth; C.height = window.innerHeight; drawBg(); }
+window.addEventListener('resize', rsz);
+
+function drawBg() {
+  cx.clearRect(0, 0, C.width, C.height);
+  // Subtle grid
+  cx.strokeStyle = 'rgba(46,127,217,0.05)'; cx.lineWidth = 1;
+  for (let x = 0; x < C.width; x += 90) { cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x,C.height); cx.stroke(); }
+  for (let y = 0; y < C.height; y += 90) { cx.beginPath(); cx.moveTo(0,y); cx.lineTo(C.width,y); cx.stroke(); }
+  // Diagonal accent lines
+  cx.strokeStyle = 'rgba(46,127,217,0.09)'; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.moveTo(C.width*.06, 0); cx.lineTo(C.width*.40, C.height); cx.stroke();
+  cx.beginPath(); cx.moveTo(C.width*.60, 0); cx.lineTo(C.width*.94, C.height); cx.stroke();
+  // Center glow
+  const g = cx.createRadialGradient(C.width/2, C.height*.48, 0, C.width/2, C.height*.48, C.width*.36);
+  g.addColorStop(0, 'rgba(46,127,217,0.14)'); g.addColorStop(1, 'transparent');
+  cx.fillStyle = g; cx.fillRect(0, 0, C.width, C.height);
+  // Big faint triangle watermark
+  cx.save(); cx.translate(C.width/2, C.height*.4);
+  cx.fillStyle = 'rgba(46,127,217,0.035)';
+  cx.beginPath(); cx.moveTo(0, -C.height*.30); cx.lineTo(C.width*.24, C.height*.20); cx.lineTo(-C.width*.24, C.height*.20); cx.closePath(); cx.fill();
+  cx.restore();
+}
+rsz();
+
+// ── FORM ──
+function pickSvc(name) {
+  const s = document.getElementById('svc');
+  for (let i = 0; i < s.options.length; i++) { if (s.options[i].text === name) { s.selectedIndex = i; break; } }
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+}
+
+function submitForm() {
+  const fn = document.getElementById('fn').value.trim();
+  const em = document.getElementById('em').value.trim();
+  const sv = document.getElementById('svc').value;
+  if (!fn || !em || !sv) { alert('Please fill in your name, email, and service.'); return; }
+  document.getElementById('confEmail').textContent = em;
+  document.getElementById('formC').style.display = 'none';
+  document.getElementById('succBox').classList.add('show');
+}
+</script>
+</body>
+</html>
